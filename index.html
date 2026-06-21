@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>V. Shantaram Audiobook Archive</title>
-  <meta name="description" content="A blog-style audiobook index for V. Shantaram, the legendary Indian cinema director.">
+  <title>व्ही. शांताराम ध्वनिपुस्तक संग्रह</title>
+  <meta name="description" content="भारतीय चित्रपटसृष्टीतील दिग्गज दिग्दर्शक व्ही. शांताराम यांच्यावरील ध्वनिपुस्तक सूची.">
   <style>
     :root {
       --ink: #1d1a16;
@@ -77,6 +77,26 @@
     }
 
     .nav a:hover { border-color: currentColor; }
+
+    .lang-toggle {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--ink);
+    }
+
+    html[lang="en"] {
+      font-family: Georgia, "Times New Roman", "Segoe UI", sans-serif;
+    }
 
     .hero {
       min-height: 86vh;
@@ -346,39 +366,38 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">VS</span><span>V. Shantaram Audiobooks</span></div>
-    <nav class="nav" aria-label="Page navigation">
-      <a href="#audiobooks">Audiobooks</a>
-      <a href="#book-index">Book Index</a>
-      <a href="https://vshantaramaudiobooks.wordpress.com/about/" target="_blank" rel="noopener">WordPress About</a>
+    <div class="brand"><span class="brand-mark" data-i18n="brandMark">वि</span><span data-i18n="brandName">व्ही. शांताराम ध्वनिपुस्तके</span></div>
+    <nav class="nav" data-i18n-aria-label="navAriaLabel" aria-label="पानातील दुवे">
+      <a href="#audiobooks" data-i18n="navAudiobooks">ध्वनिपुस्तके</a>
+      <a href="#book-index" data-i18n="navBookIndex">पुस्तक सूची</a>
+      <button type="button" class="lang-toggle" id="langToggle" data-i18n="langToggleLabel" data-i18n-aria-label="langToggleAria">English</button>
     </nav>
   </header>
 
   <main>
     <section class="hero">
       <div>
-        <h1>V. Shantaram Audiobook Archive</h1>
-        <p>A blog-style listening index for the writings and memories around V. Shantaram, the legendary director whose cinema helped shape Indian film language across the silent, studio, and colour eras.</p>
+        <h1 data-i18n="heroTitle">व्ही. शांताराम ध्वनिपुस्तक संग्रह</h1>
+        <p data-i18n="heroDesc">भारतीय चित्रपटसृष्टीतील दिग्गज दिग्दर्शक व्ही. शांताराम यांच्या लेखन, आठवणी आणि चित्रपटप्रवासाशी जोडलेली ध्वनिपुस्तकांची सुबक सूची.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#audiobooks">Browse 54 chapters</a>
-          <a class="button" href="https://vshantaramaudiobooks.wordpress.com/about/" target="_blank" rel="noopener">Open original site</a>
+          <a class="button primary" href="#audiobooks" data-i18n="heroButton">54 भाग पाहा</a>
         </div>
       </div>
-      <div class="portrait-stack" aria-label="V. Shantaram photographs">
-        <img class="portrait-main" src="assets/phots.jfif" alt="V. Shantaram portrait">
-        <img class="portrait-side" src="assets/phots04.jpg" alt="V. Shantaram archival photograph">
+      <div class="portrait-stack" data-i18n-aria-label="portraitAria" aria-label="व्ही. शांताराम छायाचित्रे">
+        <img class="portrait-main" src="assets/phots.jfif" data-i18n-alt="portraitAlt1" alt="व्ही. शांताराम यांचे छायाचित्र">
+        <img class="portrait-side" src="assets/phots04.jpg" data-i18n-alt="portraitAlt2" alt="व्ही. शांताराम यांचे संग्रहातील छायाचित्र">
       </div>
     </section>
 
     <section class="section" id="audiobooks">
       <div class="section-header">
-        <h2>Audiobook List</h2>
-        <p>Search the chapter titles, filter entries that need link review, and open the YouTube audiobook source in a new tab.</p>
+        <h2 data-i18n="sectionAudiobooksTitle">ध्वनिपुस्तक सूची</h2>
+        <p data-i18n="sectionAudiobooksDesc">भागांची नावे शोधा, पडताळणी लागणारे दुवे वेगळे पाहा आणि YouTube वरील ध्वनिपुस्तक दुवा उघडा.</p>
       </div>
       <div class="tools" role="search">
-        <input id="search" type="search" placeholder="Search title..." aria-label="Search audiobook titles">
-        <button class="active" type="button" data-filter="all">All</button>
-        <button type="button" data-filter="review">Review</button>
+        <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="शीर्षक शोधा..." data-i18n-aria-label="searchAriaLabel" aria-label="ध्वनिपुस्तक शीर्षक शोधा">
+        <button class="active" type="button" data-filter="all" data-i18n="filterAll">सर्व</button>
+        <button type="button" data-filter="review" data-i18n="filterReview">पडताळणी</button>
       </div>
       <div class="audio-grid" id="audioGrid">
         
@@ -386,464 +405,572 @@
           <div class="audio-index">0</div>
           <div class="audio-copy">
             <h3>मनोगत</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/k_T44H0VfEg?si=jLeHaPPMfMAhz44-&amp;t=8004" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/k_T44H0VfEg?si=jLeHaPPMfMAhz44-&amp;t=8004" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="ओंजळ दह्याची" data-status="ready">
           <div class="audio-index">1</div>
           <div class="audio-copy">
             <h3>ओंजळ दह्याची</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/k_T44H0VfEg?si=7FUoVTxZFlj4Hox4&amp;t=14061" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/k_T44H0VfEg?si=7FUoVTxZFlj4Hox4&amp;t=14061" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="जुगार" data-status="ready">
           <div class="audio-index">2</div>
           <div class="audio-copy">
             <h3>जुगार</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/FM2pnDi69Tw?si=XkjoOP0_q0T2Jq29" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/FM2pnDi69Tw?si=XkjoOP0_q0T2Jq29" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="कुरळ्या केसांचं बंड" data-status="ready">
           <div class="audio-index">3</div>
           <div class="audio-copy">
             <h3>कुरळ्या केसांचं बंड</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/TfCtw4jLboc?si=WrYEahLgIzNiVwMH" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/TfCtw4jLboc?si=WrYEahLgIzNiVwMH" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
-        <article class="audio-card" data-title="परवानगी शिवाय आत येऊ नये" data-status="review">
+        <article class="audio-card" data-title="परवानगी शिवाय आत येऊ नये" data-status="ready">
           <div class="audio-index">4</div>
           <div class="audio-copy">
             <h3>परवानगी शिवाय आत येऊ नये</h3>
-            <p>Link marked for review in the source index.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/k_T44H0VfEg?si=v6qG-jF837Mnyloy&amp;t=6084" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/k_T44H0VfEg?si=v6qG-jF837Mnyloy&amp;t=6084" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
-        <article class="audio-card" data-title="हमाल कि हिरो ?" data-status="review">
+        <article class="audio-card" data-title="हमाल कि हिरो ?" data-status="ready">
           <div class="audio-index">5</div>
           <div class="audio-copy">
             <h3>हमाल कि हिरो ?</h3>
-            <p>Link marked for review in the source index.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/bRy8TjUWW84?si=9fey3na6tU8kUa4G" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/bRy8TjUWW84?si=9fey3na6tU8kUa4G" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="पाहिलं आव्हान" data-status="ready">
           <div class="audio-index">6</div>
           <div class="audio-copy">
             <h3>पाहिलं आव्हान</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/k_T44H0VfEg?si=SRjNBcu_sKqZZZo8&amp;t=11870" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/k_T44H0VfEg?si=SRjNBcu_sKqZZZo8&amp;t=11870" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="प्रभात" data-status="ready">
           <div class="audio-index">7</div>
           <div class="audio-copy">
             <h3>प्रभात</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/D8vRsMT7-E0?si=px2m4ZooEyDtvomg" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/D8vRsMT7-E0?si=px2m4ZooEyDtvomg" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="शांताराम टच" data-status="ready">
           <div class="audio-index">8</div>
           <div class="audio-copy">
             <h3>शांताराम टच</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/mFqt4QGRPNE?si=LG8E52nKgOEx8XWp" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/mFqt4QGRPNE?si=LG8E52nKgOEx8XWp" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="प्रवाहाच्या विरुद्ध" data-status="ready">
           <div class="audio-index">9</div>
           <div class="audio-copy">
             <h3>प्रवाहाच्या विरुद्ध</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/cS1czyi8Lq8?si=opsOjru3QH8qaZ8Z" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/cS1czyi8Lq8?si=opsOjru3QH8qaZ8Z" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="तुतारी निनादली" data-status="ready">
           <div class="audio-index">10</div>
           <div class="audio-copy">
             <h3>तुतारी निनादली</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/1vm9iE20AHY?si=tAkzysm4suTw-kT8" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/1vm9iE20AHY?si=tAkzysm4suTw-kT8" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="नावडत्या राण्यांचा संसार" data-status="ready">
           <div class="audio-index">11</div>
           <div class="audio-copy">
             <h3>नावडत्या राण्यांचा संसार</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=PBvVGK8vGz3GhFdn&amp;t=14134" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=PBvVGK8vGz3GhFdn&amp;t=14134" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="रंगाच्या नव्या दुनियेत" data-status="ready">
           <div class="audio-index">12</div>
           <div class="audio-copy">
             <h3>रंगाच्या नव्या दुनियेत</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/CiqZhVEyHzA?si=oy0P-pdhPSrkW-T3" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/CiqZhVEyHzA?si=oy0P-pdhPSrkW-T3" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="रंगाचा बेरंग" data-status="ready">
           <div class="audio-index">13</div>
           <div class="audio-copy">
             <h3>रंगाचा बेरंग</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/CJzychT1Qn4?si=0Nrf8bHJj_l34vfH" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/CJzychT1Qn4?si=0Nrf8bHJj_l34vfH" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="'हाफ वीडर झेन &quot;" data-status="ready">
           <div class="audio-index">14</div>
           <div class="audio-copy">
             <h3>'हाफ वीडर झेन &quot;</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=YP7UPpgVaTQ_wGOS&amp;t=6176" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=YP7UPpgVaTQ_wGOS&amp;t=6176" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="अमृतमंथन" data-status="ready">
           <div class="audio-index">15</div>
           <div class="audio-copy">
             <h3>अमृतमंथन</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/DsOEda4NSyY?si=HPKX4PY0Ktuq9EYA" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/DsOEda4NSyY?si=HPKX4PY0Ktuq9EYA" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="दिग्दर्शन पणाला लावलं" data-status="ready">
           <div class="audio-index">16</div>
           <div class="audio-copy">
             <h3>दिग्दर्शन पणाला लावलं</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=VvgcfiqK142Vj85w&amp;t=10276" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=VvgcfiqK142Vj85w&amp;t=10276" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="पैज जिंकली पण ....." data-status="ready">
           <div class="audio-index">17</div>
           <div class="audio-copy">
             <h3>पैज जिंकली पण .....</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=Oy9EQDv_FLZfS1zm&amp;t=12389" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=Oy9EQDv_FLZfS1zm&amp;t=12389" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="प्रायोगिक चित्रपटांचा युगारंभ" data-status="ready">
           <div class="audio-index">18</div>
           <div class="audio-copy">
             <h3>प्रायोगिक चित्रपटांचा युगारंभ</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=pt1Wmp-haQk7BqSr&amp;t=7097" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/mCgN4rb6ROo?si=pt1Wmp-haQk7BqSr&amp;t=7097" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="खाचखळगे" data-status="ready">
           <div class="audio-index">19</div>
           <div class="audio-copy">
             <h3>खाचखळगे</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/wfqhNml8OME?si=6heroF9DH2MAmwC1" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/wfqhNml8OME?si=6heroF9DH2MAmwC1" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="लाल दिव्याच्या वस्तीत" data-status="ready">
           <div class="audio-index">20</div>
           <div class="audio-copy">
             <h3>लाल दिव्याच्या वस्तीत</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/eSAHnY3KMcA?si=fOuu2W2pyxgCkaGz" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/eSAHnY3KMcA?si=fOuu2W2pyxgCkaGz" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="माणूस" data-status="ready">
           <div class="audio-index">21</div>
           <div class="audio-copy">
             <h3>माणूस</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=B5WmhMMTHDY&amp;list=OLAK5uy_khdJIrjvAmD_Gm43LOFy-Ijk5IR3TjSwc&amp;index=10" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=B5WmhMMTHDY&amp;list=OLAK5uy_khdJIrjvAmD_Gm43LOFy-Ijk5IR3TjSwc&amp;index=10" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="नवविचारंची लाट" data-status="ready">
           <div class="audio-index">22</div>
           <div class="audio-copy">
             <h3>नवविचारंची लाट</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/duYuIQQ697U?si=9O6tUts4FPYqtCdO" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/duYuIQQ697U?si=9O6tUts4FPYqtCdO" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="वर्षाव अमृताचा" data-status="ready">
           <div class="audio-index">23</div>
           <div class="audio-copy">
             <h3>वर्षाव अमृताचा</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/eDsrJaandF8?si=Zr8zDw3Ai384IqUM" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/eDsrJaandF8?si=Zr8zDw3Ai384IqUM" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="शेजारी" data-status="ready">
           <div class="audio-index">24</div>
           <div class="audio-copy">
             <h3>शेजारी</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/YzRoBnnYPxc?si=iA2JWfSRGYwTqc3P" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/YzRoBnnYPxc?si=iA2JWfSRGYwTqc3P" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="देव माणूस" data-status="ready">
           <div class="audio-index">25</div>
           <div class="audio-copy">
             <h3>देव माणूस</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=0dJkKJKr3F0&amp;list=OLAK5uy_khdJIrjvAmD_Gm43LOFy-Ijk5IR3TjSwc&amp;index=3" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=0dJkKJKr3F0&amp;list=OLAK5uy_khdJIrjvAmD_Gm43LOFy-Ijk5IR3TjSwc&amp;index=3" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="शुन्याकडे" data-status="ready">
           <div class="audio-index">26</div>
           <div class="audio-copy">
             <h3>शुन्याकडे</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=vCd4lc8UExs&amp;list=OLAK5uy_khdJIrjvAmD_Gm43LOFy-Ijk5IR3TjSwc&amp;index=8" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=vCd4lc8UExs&amp;list=OLAK5uy_khdJIrjvAmD_Gm43LOFy-Ijk5IR3TjSwc&amp;index=8" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="&quot;राजकमल कला मंदिर&quot;" data-status="ready">
           <div class="audio-index">27</div>
           <div class="audio-copy">
             <h3>&quot;राजकमल कला मंदिर&quot;</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/VflooIvi72g?si=264Yio54ySJ9c60j" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/VflooIvi72g?si=264Yio54ySJ9c60j" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="छी :! थू :!!" data-status="ready">
           <div class="audio-index">28</div>
           <div class="audio-copy">
             <h3>छी :! थू :!!</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/p3f8Ykzjvbk?si=-z_58iwJOexlwAX-" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/p3f8Ykzjvbk?si=-z_58iwJOexlwAX-" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="तावूनसुलाखून निघालो" data-status="ready">
           <div class="audio-index">29</div>
           <div class="audio-copy">
             <h3>तावूनसुलाखून निघालो</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=B4cMenNQuK8&amp;list=OLAK5uy_khdJIrjvAmD_Gm43LOFy-Ijk5IR3TjSwc&amp;index=5" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=B4cMenNQuK8&amp;list=OLAK5uy_khdJIrjvAmD_Gm43LOFy-Ijk5IR3TjSwc&amp;index=5" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="रूपक" data-status="ready">
           <div class="audio-index">30</div>
           <div class="audio-copy">
             <h3>रूपक</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/TFJJuIdiKrg?si=uCNAS9QxSkdaA2ey" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/TFJJuIdiKrg?si=uCNAS9QxSkdaA2ey" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="जिंदगी जिंदगी" data-status="ready">
           <div class="audio-index">31</div>
           <div class="audio-copy">
             <h3>जिंदगी जिंदगी</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/rE4IOgvuBtQ?si=w_WNgCp0i3Wa0k_H" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/rE4IOgvuBtQ?si=w_WNgCp0i3Wa0k_H" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="नवे जग नवे अनुभव" data-status="ready">
           <div class="audio-index">32</div>
           <div class="audio-copy">
             <h3>नवे जग नवे अनुभव</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/keIldNC9UCM?si=HmMfb-B_kXflN-Dy" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/keIldNC9UCM?si=HmMfb-B_kXflN-Dy" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="तिरंगा" data-status="ready">
           <div class="audio-index">33</div>
           <div class="audio-copy">
             <h3>तिरंगा</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/2XyPPEFTneQ?si=ogt-Hvq3qZ1ponRQ" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/2XyPPEFTneQ?si=ogt-Hvq3qZ1ponRQ" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="दहेज" data-status="ready">
           <div class="audio-index">34</div>
           <div class="audio-copy">
             <h3>दहेज</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/tJYAU5hxQ2Y?si=_sIQgimRJrm6jzLi" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/tJYAU5hxQ2Y?si=_sIQgimRJrm6jzLi" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="फुसक समाधान" data-status="ready">
           <div class="audio-index">35</div>
           <div class="audio-copy">
             <h3>फुसक समाधान</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=QXf-kUPD-qU" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=QXf-kUPD-qU" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="समर्थ शोकांतिका" data-status="ready">
           <div class="audio-index">36</div>
           <div class="audio-copy">
             <h3>समर्थ शोकांतिका</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://youtu.be/vHK2llnJRDw?si=ZNNZ2DsNSDO3jxRS" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://youtu.be/vHK2llnJRDw?si=ZNNZ2DsNSDO3jxRS" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="चित्रकाव्य" data-status="ready">
           <div class="audio-index">37</div>
           <div class="audio-copy">
             <h3>चित्रकाव्य</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=fhjza_JPfI8" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=fhjza_JPfI8" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="निवृत्तीच्या सूचना" data-status="ready">
           <div class="audio-index">38</div>
           <div class="audio-copy">
             <h3>निवृत्तीच्या सूचना</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=zVhBFevqsVc" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=zVhBFevqsVc" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="&quot;तू चाल पुढं तुला पर्वा कुणाची &quot;" data-status="ready">
           <div class="audio-index">39</div>
           <div class="audio-copy">
             <h3>&quot;तू चाल पुढं तुला पर्वा कुणाची &quot;</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=KvGJPLRBEAU" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=KvGJPLRBEAU" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="दिवाळखोरीचं सावट" data-status="ready">
           <div class="audio-index">40</div>
           <div class="audio-copy">
             <h3>दिवाळखोरीचं सावट</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=c3bju7u0VJo&amp;list=OLAK5uy_nhzyHzSfTG3tVtPPJuY0It3oRkAj5Udo4&amp;index=4" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=c3bju7u0VJo&amp;list=OLAK5uy_nhzyHzSfTG3tVtPPJuY0It3oRkAj5Udo4&amp;index=4" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="भारतीय चित्रपट रंगला" data-status="ready">
           <div class="audio-index">41</div>
           <div class="audio-copy">
             <h3>भारतीय चित्रपट रंगला</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=tQObCmMHHEs" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=tQObCmMHHEs" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="ऊन सावली" data-status="ready">
           <div class="audio-index">42</div>
           <div class="audio-copy">
             <h3>ऊन सावली</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=M898t7zgwc8" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=M898t7zgwc8" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="उजाड माळरानात माणुसकीचा मळआ" data-status="ready">
           <div class="audio-index">43</div>
           <div class="audio-copy">
             <h3>उजाड माळरानात माणुसकीचा मळआ</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=M9VZg74aO7I&amp;t=17s" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=M9VZg74aO7I&amp;t=17s" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="'दो आँखे बारह हाथ '" data-status="ready">
           <div class="audio-index">44</div>
           <div class="audio-copy">
             <h3>'दो आँखे बारह हाथ '</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=GwNrA789uAo&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=7" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=GwNrA789uAo&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=7" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="पुन्हा प्रभात" data-status="ready">
           <div class="audio-index">45</div>
           <div class="audio-copy">
             <h3>पुन्हा प्रभात</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=zcJ_TdUC384&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=3" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=zcJ_TdUC384&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=3" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="अंधत्व?" data-status="ready">
           <div class="audio-index">46</div>
           <div class="audio-copy">
             <h3>अंधत्व?</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=x7XGuflsK1o&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=6" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=x7XGuflsK1o&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=6" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="फुलंच फुलं !" data-status="ready">
           <div class="audio-index">47</div>
           <div class="audio-copy">
             <h3>फुलंच फुलं !</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=GwPVHcx3GG8&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=8" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=GwPVHcx3GG8&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=8" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="स्त्री" data-status="ready">
           <div class="audio-index">48</div>
           <div class="audio-copy">
             <h3>स्त्री</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=oV6nSpN0NfQ&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=2" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=oV6nSpN0NfQ&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=2" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="अर्धशतकाची वाटचाल" data-status="ready">
           <div class="audio-index">49</div>
           <div class="audio-copy">
             <h3>अर्धशतकाची वाटचाल</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=nCQmG1y7mnw&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=10" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=nCQmG1y7mnw&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=10" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="हृदयविकार" data-status="ready">
           <div class="audio-index">50</div>
           <div class="audio-copy">
             <h3>हृदयविकार</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=P2ygq0diR2Y&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=7" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=P2ygq0diR2Y&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=7" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="प्रतिष्ठानाची स्थापना" data-status="ready">
           <div class="audio-index">51</div>
           <div class="audio-copy">
             <h3>प्रतिष्ठानाची स्थापना</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=-nwH_6rlGtQ&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=11" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=-nwH_6rlGtQ&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=11" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="डॉक्टरेट" data-status="ready">
           <div class="audio-index">52</div>
           <div class="audio-copy">
             <h3>डॉक्टरेट</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=6keN7QiBsoY&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=4" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=6keN7QiBsoY&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=4" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
         <article class="audio-card" data-title="पूर्णत्वाकडे" data-status="ready">
           <div class="audio-index">53</div>
           <div class="audio-copy">
             <h3>पूर्णत्वाकडे</h3>
-            <p>Audiobook chapter from the V. Shantaram collection.</p>
+            <p data-i18n="cardDescReady">व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.</p>
           </div>
-          <a class="listen-link" href="https://www.youtube.com/watch?v=6keN7QiBsoY&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=4" target="_blank" rel="noopener">Listen</a>
+          <a class="listen-link" href="https://www.youtube.com/watch?v=6keN7QiBsoY&amp;list=OLAK5uy_nZDIaw3tgPa34mIT5Kam6VrRSYzW7Hqgg&amp;index=4" target="_blank" rel="noopener" data-i18n="listenButton">ऐका</a>
         </article>
       </div>
     </section>
 
     <section class="section" id="book-index">
       <div class="section-header">
-        <h2>Book Index Photos</h2>
-        <p>Reference pages from the book/index folder, kept alongside the listening links for quick comparison while maintaining the archive.</p>
+        <h2 data-i18n="sectionBookIndexTitle">पुस्तक सूची छायाचित्रे</h2>
+        <p data-i18n="sectionBookIndexDesc">ध्वनिपुस्तक दुव्यांसोबत संदर्भासाठी ठेवलेली पुस्तकातील सूचीची पाने.</p>
       </div>
       <div class="gallery">
         <figure>
-          <img src="assets/01.jpg" alt="Book index page 1">
-          <figcaption>Index page 1</figcaption>
+          <img src="assets/01.jpg" data-i18n-alt="galleryAlt1" alt="पुस्तक सूची पान १">
+          <figcaption data-i18n="galleryCaption1">सूची पान १</figcaption>
         </figure>
         <figure>
-          <img src="assets/02.jpg" alt="Book index page 2">
-          <figcaption>Index page 2</figcaption>
+          <img src="assets/02.jpg" data-i18n-alt="galleryAlt2" alt="पुस्तक सूची पान २">
+          <figcaption data-i18n="galleryCaption2">सूची पान २</figcaption>
         </figure>
         <figure>
-          <img src="assets/03.jpg" alt="Book index page 3">
-          <figcaption>Index page 3</figcaption>
+          <img src="assets/03.jpg" data-i18n-alt="galleryAlt3" alt="पुस्तक सूची पान ३">
+          <figcaption data-i18n="galleryCaption3">सूची पान ३</figcaption>
         </figure>
       </div>
     </section>
   </main>
 
-  <footer>
-    Built from the local audiobook index and image folders. Entries marked Review were marked "not true" in the source text.
+  <footer data-i18n="footerText">
+    स्थानिक ध्वनिपुस्तक सूची आणि छायाचित्रांच्या आधारे तयार केलेले पान. पडताळणी म्हणून दाखवलेले दुवे मूळ यादीत तपासण्यास सांगितलेले आहेत.
   </footer>
 
   <script>
+    const i18n = {
+      mr: {
+        title: "व्ही. शांताराम ध्वनिपुस्तक संग्रह",
+        metaDescription: "भारतीय चित्रपटसृष्टीतील दिग्गज दिग्दर्शक व्ही. शांताराम यांच्यावरील ध्वनिपुस्तक सूची.",
+        brandMark: "वि",
+        brandName: "व्ही. शांताराम ध्वनिपुस्तके",
+        navAriaLabel: "पानातील दुवे",
+        navAudiobooks: "ध्वनिपुस्तके",
+        navBookIndex: "पुस्तक सूची",
+        langToggleLabel: "English",
+        langToggleAria: "English मध्ये बदला",
+        heroTitle: "व्ही. शांताराम ध्वनिपुस्तक संग्रह",
+        heroDesc: "भारतीय चित्रपटसृष्टीतील दिग्गज दिग्दर्शक व्ही. शांताराम यांच्या लेखन, आठवणी आणि चित्रपटप्रवासाशी जोडलेली ध्वनिपुस्तकांची सुबक सूची.",
+        heroButton: "54 भाग पाहा",
+        portraitAria: "व्ही. शांताराम छायाचित्रे",
+        portraitAlt1: "व्ही. शांताराम यांचे छायाचित्र",
+        portraitAlt2: "व्ही. शांताराम यांचे संग्रहातील छायाचित्र",
+        sectionAudiobooksTitle: "ध्वनिपुस्तक सूची",
+        sectionAudiobooksDesc: "भागांची नावे शोधा, पडताळणी लागणारे दुवे वेगळे पाहा आणि YouTube वरील ध्वनिपुस्तक दुवा उघडा.",
+        searchPlaceholder: "शीर्षक शोधा...",
+        searchAriaLabel: "ध्वनिपुस्तक शीर्षक शोधा",
+        filterAll: "सर्व",
+        filterReview: "पडताळणी",
+        cardDescReady: "व्ही. शांताराम संग्रहातील ध्वनिपुस्तक भाग.",
+        listenButton: "ऐका",
+        sectionBookIndexTitle: "पुस्तक सूची छायाचित्रे",
+        sectionBookIndexDesc: "ध्वनिपुस्तक दुव्यांसोबत संदर्भासाठी ठेवलेली पुस्तकातील सूचीची पाने.",
+        galleryAlt1: "पुस्तक सूची पान १",
+        galleryAlt2: "पुस्तक सूची पान २",
+        galleryAlt3: "पुस्तक सूची पान ३",
+        galleryCaption1: "सूची पान १",
+        galleryCaption2: "सूची पान २",
+        galleryCaption3: "सूची पान ३",
+        footerText: "स्थानिक ध्वनिपुस्तक सूची आणि छायाचित्रांच्या आधारे तयार केलेले पान. पडताळणी म्हणून दाखवलेले दुवे मूळ यादीत तपासण्यास सांगितलेले आहेत."
+      },
+      en: {
+        title: "V. Shantaram Audiobook Archive",
+        metaDescription: "A blog-style audiobook index for V. Shantaram, the legendary Indian cinema director.",
+        brandMark: "VS",
+        brandName: "V. Shantaram Audiobooks",
+        navAriaLabel: "Page navigation",
+        navAudiobooks: "Audiobooks",
+        navBookIndex: "Book Index",
+        langToggleLabel: "मराठी",
+        langToggleAria: "Switch to Marathi",
+        heroTitle: "V. Shantaram Audiobook Archive",
+        heroDesc: "A blog-style listening index for the writings and memories around V. Shantaram, the legendary director whose cinema helped shape Indian film language across the silent, studio, and colour eras.",
+        heroButton: "Browse 54 chapters",
+        portraitAria: "V. Shantaram photographs",
+        portraitAlt1: "V. Shantaram portrait",
+        portraitAlt2: "V. Shantaram archival photograph",
+        sectionAudiobooksTitle: "Audiobook List",
+        sectionAudiobooksDesc: "Search the chapter titles, filter entries that need link review, and open the YouTube audiobook source in a new tab.",
+        searchPlaceholder: "Search title...",
+        searchAriaLabel: "Search audiobook titles",
+        filterAll: "All",
+        filterReview: "Review",
+        cardDescReady: "Audiobook chapter from the V. Shantaram collection.",
+        listenButton: "Listen",
+        sectionBookIndexTitle: "Book Index Photos",
+        sectionBookIndexDesc: "Reference pages from the book index, kept alongside the listening links for quick comparison.",
+        galleryAlt1: "Book index page 1",
+        galleryAlt2: "Book index page 2",
+        galleryAlt3: "Book index page 3",
+        galleryCaption1: "Index page 1",
+        galleryCaption2: "Index page 2",
+        galleryCaption3: "Index page 3",
+        footerText: "Built from the local audiobook index and image folders."
+      }
+    };
+
+    let lang = localStorage.getItem("lang") || "mr";
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      localStorage.setItem("lang", lang);
+      document.documentElement.lang = lang;
+
+      const strings = i18n[lang];
+      document.title = strings.title;
+      document.querySelector('meta[name="description"]').content = strings.metaDescription;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (strings[key] !== undefined) el.textContent = strings[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (strings[key] !== undefined) el.placeholder = strings[key];
+      });
+
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+        const key = el.dataset.i18nAriaLabel;
+        if (strings[key] !== undefined) el.setAttribute("aria-label", strings[key]);
+      });
+
+      document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+        const key = el.dataset.i18nAlt;
+        if (strings[key] !== undefined) el.alt = strings[key];
+      });
+    }
+
+    applyLang(lang);
+    document.querySelector("#langToggle").addEventListener("click", () => {
+      applyLang(lang === "mr" ? "en" : "mr");
+    });
+
     const search = document.querySelector("#search");
     const cards = [...document.querySelectorAll(".audio-card")];
     const buttons = [...document.querySelectorAll("[data-filter]")];
